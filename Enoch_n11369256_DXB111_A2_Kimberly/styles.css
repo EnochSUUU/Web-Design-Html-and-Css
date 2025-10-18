@@ -1,0 +1,1130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Universal style */
+body {
+    font-family: '微软雅黑', sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header style */
+header {
+    position: relative;
+    width: 100%;
+    height: 100vh; 
+    overflow: hidden;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/guangzhou-panorama.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Title style */
+header h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4em;
+    text-shadow: 2px 2px 4px rgba(255, 252, 252, 0.7);
+    background: linear-gradient(90deg, #ffffff, #ff0000, #f8f8f8);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientAnimation 5s infinite, headerTextAnimation 1s forwards;
+}
+
+/* Gradient animation */
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Define the appearance animation of the header font, ensuring that the transform does not overwrite the center */
+@keyframes headerTextAnimation {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0);
+    }
+}
+
+/* Navigation bar style */
+nav {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2em;
+    position: relative;
+    transition: color 0.3s, transform 0.3s; /* 添加 transform 过渡 */
+}
+
+/* Add animations for mouse hover */
+nav a:hover {
+    color: #ffffff;
+    transform: scale(1.1); 
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #fff;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Main page hero section style */
+.hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/GZcity.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    transform: scale(1.1); 
+    z-index: -1;
+}
+
+/* Revised "Welcome to Guangzhou" title style */
+.hero h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ffffff; 
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+/* An animation effect is triggered when the mouse hovers over the title */
+.hero h2:hover {
+    transform: translateY(-10px); 
+    color: #ffffff; 
+}
+
+/* Animate the paragraph and change the font to white */
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #ffffff; 
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* An animation effect is triggered when the mouse hovers over the paragraph */
+.hero p:hover {
+    transform: scale(1.05); 
+    opacity: 0.8; 
+}
+
+.hero .btn {
+    background-color: #0066cc;
+    color: #fff;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 1.2em;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.hero .btn:hover {
+    background-color: #b3d8ff;
+}
+
+/* Feature section style */
+.features {
+    padding: 40px 20px;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Card section style */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Card style */
+.card {
+    flex: 1 1 calc(33% - 40px);
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    max-width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s; 
+}
+
+.card:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+}
+
+/* Picture style inside the card */
+.card img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease; 
+}
+
+/* When the mouse hovers over the card, the picture zooms in */
+.card:hover img {
+    transform: scale(1.1); 
+}
+
+.card h3 {
+    padding: 15px;
+}
+
+.card p {
+    padding: 0 15px 15px;
+    color: #fff9f9;
+}
+
+/* Active part style */
+.events {
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+}
+
+.events h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.events ul {
+    list-style: none;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.events li {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s; 
+    border-radius: 5px; 
+}
+
+.events li:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+}
+
+/* If there is a picture in the active item, you can also add a picture enlargement effect */
+.events li img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease; 
+}
+
+.events li:hover img {
+    transform: scale(1.1); 
+}
+
+.events li h3 {
+    margin-bottom: 10px;
+}
+
+.events li p {
+    color: #666;
+}
+
+/* Footer style */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* increase the spacing between the.intro and.cards sections */
+.intro {
+    margin-bottom: 50px; 
+}
+
+.cards {
+    margin-top: 50px; 
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 3em;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 30px; 
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+
+    /* Adjust the reactive style of the active section */
+    .events ul {
+        padding: 0 10px;
+    }
+
+    .events li {
+        flex: 1 1 100%;
+    }
+}
+
+
+/* Category Page Header Styles */
+#category-header {
+    position: relative;
+    width: 100%;
+    height: 100vh; 
+    overflow: hidden;
+}
+
+#category-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/fashion-landmarks-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(5px); 
+    transform: scale(1.1); 
+    z-index: -1;
+}
+
+/* Header h1 Styles */
+#category-header h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 4em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    animation: fadeIn 2s ease-in-out; 
+}
+
+/* Navigation Styles */
+nav {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2em;
+    position: relative;
+    transition: color 0.3s, transform 0.3s; 
+}
+
+/* Add animations of navigation links */
+nav a:hover {
+    color: #ff0000;
+    transform: scale(1.1); 
+}
+
+/* Underline animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #ff0000;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Introduction Section Styles */
+.intro {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 80px 20px;
+    color: #fff;
+    margin-bottom: 50px; 
+}
+
+.intro .bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.intro .bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-filter: blur(5px);
+    filter: blur(5px);
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+}
+
+.intro .content {
+    position: relative;
+    z-index: 1;
+}
+
+.intro h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    animation: slideInDown 1s ease-in-out;
+}
+
+.intro p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    animation: slideInUp 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cards Styles */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Card Styles */
+.card {
+    flex: 1 1 calc(33% - 40px);
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    max-width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    padding: 15px;
+}
+
+.card p {
+    padding: 0 15px 15px;
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #category-header h1 {
+        font-size: 3em;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+}
+
+/*Food/
+
+/* Home Header Background*/
+body:not(.food-paradise):not(.fashion-landmarks) header::before {
+    background-image: url('images/guangzhou-panorama.jpg');
+}
+
+/* Food Paradise Header Background (Add blur effect) */
+.food-paradise header::before {
+    background-image: url('images/food-paradise-bg.png'); 
+}
+/* The background picture of the food section is recommended */
+.recommended {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 80px 20px;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+
+.recommended::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/recommended-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px); 
+    transform: scale(1.1); 
+    z-index: -1;
+}
+
+/* Modified title style */
+.hero h2,
+.recommended h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ffffff; 
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out; 
+}
+
+/* Revised recommended food title style */
+.recommended h2 {
+    animation: fadeIn 1s ease-in-out; 
+}
+
+.hero h2:hover,
+.recommended h2:hover {
+    transform: translateY(-10px); 
+    color: #ffffff; 
+}
+
+/* Define fade in rise animation */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animate the paragraph and change the font to white */
+.hero p,
+.recommended p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #000000; 
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    animation: fadeInUp 1.5s ease-in-out; 
+}
+
+.hero p:hover,
+.recommended p:hover {
+    transform: scale(1.05); 
+    opacity: 0.8; 
+}
+
+/*About page/
+/* Background images for specific pages */
+
+.about-page header::before {
+    background-image: url('images/about-bg.jpeg'); 
+}
+
+/* Contact Section 样式 */
+.contact {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #fff; 
+}
+
+.contact h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #333;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out; 
+}
+
+.contact h2:hover {
+    transform: translateY(-10px); 
+    color: #ff0000; 
+}
+
+/* Circular picture style */
+.contact-image {
+    margin: 20px auto;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #ff0000; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.contact-image:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); 
+}
+
+.contact-image:hover img {
+    transform: scale(1.1); 
+}
+
+/* Contact List style */
+.contact ul {
+    list-style: none;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: left;
+}
+
+.contact ul li {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.contact ul li a {
+    color: #0066cc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact ul li a:hover {
+    color: #ff0000; 
+}
+
+/* Footer  */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 3em;
+    }
+
+    .hero, .contact, .recommended {
+        padding: 60px 20px;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 30px; 
+    }
+
+    .card, .events li, .recommended .card {
+        flex: 1 1 100%;
+    }
+
+    /* Adjust the reactive style of the active section */
+    .events ul,
+    .recommended .cards {
+        padding: 0 10px;
+    }
+
+    .events li,
+    .recommended .card {
+        margin-bottom: 15px;
+    }
+
+    .contact-image {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Animation effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Banner partial style */
+.banner {
+    position: relative;
+    background-image: url('images/canton-tower-banner.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 50vh;
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    color: #fff;
+    text-align: center;
+    padding: 50px;
+    overflow: hidden; 
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    filter: blur(8px); 
+    transform: scale(1.05); 
+    z-index: 1; 
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2; 
+}
+
+.banner h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+.banner h2:hover {
+    transform: translateY(-10px);
+    color: #ff0000;
+}
+
+.banner p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: #ddd;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+.banner p:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+.banner .btn {
+    background-color: #0066cc;
+    color: #fff;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 1.2em;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    animation: fadeInUp 2s ease-in-out;
+}
+
+.banner .btn:hover {
+    background-color: #b3d8ff;
+}
+
+/* Location Detail Section */
+.location-detail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background-color: #fff; 
+}
+
+.location-detail.reverse {
+    flex-direction: row-reverse;
+}
+
+.location-image {
+    flex: 1;
+    max-width: 400px;
+    margin: 10px;
+}
+
+.location-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.location-image img:hover {
+    transform: scale(1.05);
+}
+
+.location-info {
+    flex: 2;
+    max-width: 600px;
+    margin: 10px;
+}
+
+.location-info h3 {
+    font-size: 2em;
+    color: #333; 
+    margin-bottom: 15px;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+.location-info h3:hover {
+    transform: translateY(-5px);
+    color: #ff0000;
+}
+
+.location-info p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.location-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.location-info ul li {
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.location-info ul li a {
+    color: #0066cc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.location-info ul li a:hover {
+    color: #ff0000;
+}
+
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+
+@media (max-width: 768px) {
+    .location-detail {
+        flex-direction: column;
+    }
+
+    .location-detail.reverse {
+        flex-direction: column;
+    }
+
+    /* Make sure the picture of Shamian Island is above the content */
+    .location-detail.reverse .location-image {
+        order: 1;
+    }
+
+    .location-detail.reverse .location-info {
+        order: 2;
+    }
+
+    .location-image,
+    .location-info {
+        max-width: 100%;
+    }
+
+    .banner h2,
+    .location-info h3 {
+        font-size: 2em;
+    }
+
+    .banner,
+    .location-detail {
+        padding: 40px 10px;
+    }
+
+    .banner .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+
+    header h1 {
+        font-size: 2.5em;
+    }
+
+    .location-image {
+        max-width: 100%;
+        margin: 0 auto 20px;
+    }
+}
+
+/* Animation effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-to-top {
+    position: fixed; bottom:40px; 
+    right: 40px;
+    display: block; 
+    width: 50px; height: 50px;
+    background-color: #0066cc; 
+    color: #fff;
+    text-align: center; 
+    line-height: 50px; 
+    font-size: 24px;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 4px8px rgba(0, 0,0,0.3);
+    transition: background-color 0.3s,transform 0.3s; 
+    z-index: 1000;
+    }
+    
+    .back-to-top:hover {
+    background-color: #004999; 
+    transform: scale(1.1);
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+.logo a {
+    font-size: 24px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+/* Skip the main content */
+.skip-nav {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0); 
+    border: 0;
+    white-space: nowrap; 
+  }
+  
+  .skip-nav:focus {
+    position: static; 
+    width: auto;
+    height: auto;
+    margin: 10px;
+    padding: 8px 16px;
+    clip: auto; 
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    z-index: 100; 
+  }
+  
